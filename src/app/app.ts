@@ -1,15 +1,14 @@
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
-import { ResolveEnd, RouterModule, RouterOutlet } from '@angular/router';
-import { Router } from '@angular/router';
+import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
+import { ResolveEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   imports: [
-    CommonModule,
-    MatTabsModule,
-    RouterModule,
+    MatTabNav,
+    MatTabLink,
+    MatTabNavPanel,
+    RouterLink,
     RouterOutlet
   ],
   templateUrl: './app.html',

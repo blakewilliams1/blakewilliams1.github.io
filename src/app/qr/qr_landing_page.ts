@@ -1,17 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, isDevMode } from '@angular/core';
 import { Router } from '@angular/router';
-import { isDevMode } from '@angular/core';
 
 import qrConfigz from "./qr_config.json";
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'qr-landing-page',
   templateUrl: './qr_landing_page.html',
   standalone: true,
-  imports: [
-      CommonModule,
-  ],
 })
 export class QRLandingPage {
   showFileNotFoundMessage = false;

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { ImageResizerDirective } from '../sharedcomponents/imageresizerdirective/image_resizer_directive';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'projects-page',
@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
     imports: [
         MatCardModule,
         ImageResizerDirective,
-        RouterModule,
+        RouterLink,
     ]
 })
 export class ProjectsPage {

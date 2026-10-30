@@ -2,19 +2,18 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessC
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 
 const inMemoryScrollingFeatures = withInMemoryScrolling({
     scrollPositionRestoration: 'enabled',
     anchorScrolling: 'enabled',
   });
-// TODO: work to remove the withNoIncrementalHydration module. It was added by CLI when migrating from v21 to v22.
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, inMemoryScrollingFeatures),
-    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
-    provideNoopAnimations(),
+    provideClientHydration(withEventReplay()),
+    { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
   ]

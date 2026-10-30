@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
 
@@ -7,7 +6,6 @@ import { SafeHtml } from '@angular/platform-browser';
     templateUrl: './vertical_timeline.html',
     styleUrls: ['./vertical_timeline.scss'],
     standalone: true,
-    imports: [CommonModule]
 })
 export class TimelineComponent {
 

@@ -1,17 +1,11 @@
-import { KonamiCodeService } from '../sharedcomponents/konamicodeservice/konami_code_service';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { Component, ElementRef, Renderer2, ViewChild, AfterViewInit, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, ElementRef, Renderer2, ViewChild, AfterViewInit, Inject, Injector, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 
 @Component({
 	selector: 'home-page',
 	templateUrl: './home_page.html',
 	styleUrls: ['./home_page.scss'],
 	standalone: true,
-	imports: [
-		CommonModule,
-		MatCardModule,
-	],
 })
 export class HomePage implements AfterViewInit {
 	@ViewChild('actionContainer') actionContainer!: ElementRef;
@@ -26,7 +20,7 @@ export class HomePage implements AfterViewInit {
 
 	constructor(
 		private readonly renderer: Renderer2,
-		private readonly konamiService: KonamiCodeService,
+		private readonly injector: Injector,
 		private readonly cdr: ChangeDetectorRef,
 		@Inject(PLATFORM_ID) private platformId: Object) {
 		this.isBrowser = isPlatformBrowser(this.platformId);
@@ -35,7 +29,12 @@ export class HomePage implements AfterViewInit {
 	ngAfterViewInit() {
 		// Prevent hydration breaking errors by only modifying the DOM if this is being ran client side in the browser.
 		if (this.isBrowser) {
-			this.konamiService.registerListener();
+			// Only load the konami code service if viewing on a desktop and can use the arrow keys.
+			if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+				import('../sharedcomponents/konamicodeservice/konami_code_service').then(({ KonamiCodeService }) => {
+					this.injector.get(KonamiCodeService).registerListener();
+				});
+			}
 
 			// Load the contents of the txt file containing all the current activities, then save it as a class member.
 			fetch(this.ACTIVITIES_LIST_URL)

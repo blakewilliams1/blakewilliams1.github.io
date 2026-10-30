@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { ImageResizerDirective } from '../sharedcomponents/imageresizerdirective/image_resizer_directive';
 
 @Component({
@@ -11,7 +11,7 @@ import { ImageResizerDirective } from '../sharedcomponents/imageresizerdirective
     imports: [
         MatCardModule,
         ImageResizerDirective,
-        RouterModule,
+        RouterLink,
     ],
 })
 export class TravelsPage {

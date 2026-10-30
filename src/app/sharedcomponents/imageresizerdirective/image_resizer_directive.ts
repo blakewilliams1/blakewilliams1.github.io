@@ -1,5 +1,4 @@
-import {afterNextRender, Directive, ElementRef, HostBinding, HostListener, Input, Renderer2} from '@angular/core';
-import { ImageViewerDialogService } from '../imageviewerdialog/image_viewer_dialog_service';
+import {afterNextRender, Directive, ElementRef, HostBinding, HostListener, Injector, Input, Renderer2} from '@angular/core';
 
 @Directive({
   selector: '[imgurId]',
@@ -41,7 +40,7 @@ export class ImageResizerDirective {
   constructor(
       private readonly element: ElementRef,
       private readonly renderer: Renderer2,
-      private readonly dialogImageService: ImageViewerDialogService) {
+      private readonly injector: Injector) {
     // Running the code in afterNextRender() guarantees one pass of rendering has finished and also that this isn't
     // ran server side (using SSR and deploying only client side).
     afterNextRender(() => {
@@ -81,7 +80,9 @@ export class ImageResizerDirective {
 
     // Forward the URL to a full sized image without any downscaling.
     if (!this.preventDialogOpening && window.innerWidth > this.minWidthToExpandModal) {
-      this.dialogImageService.emitImageClick(`${this.imgurUrlPattern}${this.imgurId}.jpg`);
+      import('../imageviewerdialog/image_viewer_dialog_service').then(({ ImageViewerDialogService }) => {
+        this.injector.get(ImageViewerDialogService).emitImageClick(`${this.imgurUrlPattern}${this.imgurId}.jpg`);
+      });
     }
   }
 

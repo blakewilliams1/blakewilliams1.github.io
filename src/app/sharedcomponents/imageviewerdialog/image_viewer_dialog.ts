@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, inject, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
@@ -17,9 +16,6 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
       will-change: transform;
     }
   `,
-    imports: [
-        CommonModule,
-    ],
 })
 export class ImageViewerDialog implements AfterViewInit, OnDestroy {
   @ViewChild('image') image!: ElementRef;
