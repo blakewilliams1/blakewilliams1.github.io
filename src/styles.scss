@@ -25,13 +25,8 @@ $personalsite-theme: mat.m2-define-dark-theme((
 // Include theme styles for core and each component used in the app. This allows us to prune the global Material
 // stylesheet to only include styles relevant for components we actually use. Add more includes here when using
 // new components.
-@include mat.core-theme($personalsite-theme);
+@include mat.ripple-theme($personalsite-theme);
 @include mat.card-theme($personalsite-theme);
-@include mat.button-theme($personalsite-theme);
-@include mat.divider-theme($personalsite-theme);
-@include mat.form-field-theme($personalsite-theme);
-@include mat.input-theme($personalsite-theme);
-@include mat.progress-spinner-theme($personalsite-theme);
 @include mat.tabs-theme($personalsite-theme);
 
 /* Custom global styles for the whole app from here and below. */
