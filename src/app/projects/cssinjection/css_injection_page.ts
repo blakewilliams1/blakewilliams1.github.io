@@ -42,6 +42,17 @@ export class CssInjectionPage {
   }
   `;
 
+  readonly googleCss = `
+  article:has([data-testid="socialContext"]) {
+    display: none;
+  }
+
+  // Auto completing suggestions for AI search box
+  .ob0gy, .Bb3X0d {
+    display: none;
+  }
+  `;
+
   readonly twitterCss = `
   article:has([data-testid="socialContext"]) {
     display: none;

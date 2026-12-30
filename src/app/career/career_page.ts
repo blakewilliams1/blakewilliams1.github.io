@@ -11,6 +11,22 @@ import { TimelineComponent, TimelineEvent } from '../sharedcomponents/verticalti
 export class CareerPage {
     projectTimeline: TimelineEvent[] = [
     {
+        date: new Date(1799672400000),
+        title: 'Senior Flight Software Engineer (Muon Space)',
+        content: `<p> I am now a flight software
+        engineer at Muon Space, writing code for the satellites they create and launch. An example
+        of the work they do is making satellites for NASA that detect CO2 in the atmosphere and use
+        that to track wildfires around the world in real time. I feel like the work I do now is much
+        more aligned with the kind of impact I want to have on the world, and I'm very happy about
+        that.</p>`,
+    },{
+        date: new Date(1712840400000),
+        title: 'Departure from Google, Non-work life goals',
+        content: `<p>After almost 8 years at Google, I decided to take a leave of absence to ride my
+        motorcycle from California to the bottom of South America (<a href="blakewilliams.org/road-to-ushuaia">check it out here!</a>).
+        During that trip I had the chance to think about my life and the direction I want my career
+        to go in for the rest of it, and I landed on the space industry.</p>`,
+    },{
         date: new Date(1678165200000),
         title: 'Senior Engineer',
         content: `<p>Still at Google, I was promoted to L5 for my contributions to the AV/VR efforts
@@ -22,7 +38,7 @@ export class CareerPage {
         on things involving the AR/VR tech space. The work involves platform and level support for
         experimental AR glasses.
         <a href="https://youtu.be/lj0bFX9HXeE?t=25s" target="_blank">Here is a direct example of the
-        hardware worked on</a>.</p>
+        hardware being worked on</a>.</p>
         <p>One of the greatest challenges is creating a device capable of all-day use while
         providing non-trivial and power-intensive functionality. Because there is a hard limit on
         the weight of eyeglasses people are willing to wear all day, consequently hard limits exist
